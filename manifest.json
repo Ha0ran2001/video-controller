@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Video Controller + Marks",
+  "version": "0.1.0",
+  "description": "Control HTML5 videos on any page: seek, speed, volume, and timestamp marks.",
+  "action": {
+    "default_title": "Video Controller",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options/options.html",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["mainWorldGuard.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
